@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estetyka i Makeup Aleksandra Guz | Chełm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --cream:     #f8f5f1;
+    --warm-off:  #f2ede7;
+    --beige:     #e8ddd3;
+    --blush:     #e9d5cf;
+    --nude:      #c9a99e;
+    --text:      #3a3330;
+    --text-light:#7a7370;
+    --white:     #ffffff;
+    --serif:     'Cormorant Garamond', Georgia, serif;
+    --sans:      'Jost', sans-serif;
+    --ease-out:  cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; width: 100%; }
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+.text-center { text-align: center; }
+
+.reveal {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(44px) scale(0.98);
+    will-change: transform, opacity, filter;
+    transition: opacity 1.4s var(--ease-out), filter 1.4s var(--ease-out), transform 1.4s var(--ease-out);
+}
+.reveal.visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+}
+
+.reveal-img {
+    transform: scale(1.12);
+    will-change: transform;
+    transition: transform 1.9s var(--ease-out);
+}
+.visible .reveal-img {
+    transform: scale(1);
+}
+
+.reveal-line {
+    width: 0;
+    will-change: width;
+    transition: width 1.5s var(--ease-out);
+}
+.reveal-line.visible {
+    width: 32px;
+}
+
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+.delay-4 { transition-delay: 0.6s; }
+
+.btn {
+    display: inline-block;
+    padding: 15px 38px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s var(--ease-out);
+    z-index: 0;
+}
+.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--text);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out);
+    z-index: -1;
+}
+.btn:hover { color: var(--cream); }
+.btn:hover::before { transform: scaleX(1); }
+
+.btn-light {
+    color: var(--cream);
+    border-color: var(--cream);
+}
+.btn-light::before { background: var(--cream); }
+.btn-light:hover { color: var(--text); }
+
+.hero {
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('hero.jpg');
+    background-size: cover;
+    background-position: center 30%;
+    transform: scale(1.1);
+    animation: heroZoom 2.5s var(--ease-out) forwards;
+}
+
+@keyframes heroZoom {
+    to { transform: scale(1); }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(248, 245, 241, 0.72) 0%,
+        rgba(232, 221, 211, 0.35) 50%,
+        rgba(58, 51, 48, 0.18) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 28px 80px;
+    max-width: 660px;
+}
+
+.hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 300;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1.2s var(--ease-out) 0.4s forwards;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 1.2s var(--ease-out) 0.6s forwards;
+}
+
+.hero h1 em {
+    font-style: italic;
+    color: var(--nude);
+}
+
+.hero-sub {
+    font-size: 0.88rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    margin-bottom: 44px;
+    max-width: 420px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1.2s var(--ease-out) 0.8s forwards;
+}
+
+.hero .btn {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 1.2s var(--ease-out) 1s forwards;
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 36px;
+    right: 36px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    font-weight: 300;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    opacity: 0;
+    animation: fadeIn 1.2s var(--ease-out) 1.5s forwards;
+}
+
+.hero-scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--nude), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); transform-origin: top; }
+    50%       { opacity: 1;   transform: scaleY(1.2); transform-origin: top; }
+}
+
+.about {
+    padding: 120px 0;
+}
+
+.about .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--beige);
+    overflow: hidden;
+}
+
+.about-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-img-deco {
+    position: absolute;
+    top: -18px;
+    left: -18px;
+    width: 60%;
+    height: 60%;
+    border: 1px solid var(--blush);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.about-tag {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--nude);
+    margin-bottom: 18px;
+    display: block;
+}
+
+.about h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    margin-bottom: 30px;
+    color: var(--text);
+}
+
+.about h2 em { font-style: italic; }
+
+.about-text p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--text-light);
+    margin-bottom: 18px;
+    line-height: 1.85;
+}
+
+.about-divider {
+    height: 1px;
+    background: var(--nude);
+    margin: 32px 0;
+}
+
+.services {
+    padding: 120px 0;
+    background: var(--warm-off);
+    position: relative;
+}
+
+.services::before {
+    content: 'Usługi';
+    position: absolute;
+    top: 60px;
+    right: 28px;
+    font-family: var(--serif);
+    font-size: clamp(5rem, 14vw, 11rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--beige);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+}
+
+.services-header {
+    margin-bottom: 80px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--nude);
+    margin-bottom: 18px;
+}
+
+.services h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    color: var(--text);
+    max-width: 480px;
+}
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.service-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--beige);
+    padding: 50px 0;
+    gap: 28px;
+}
+.service-block:last-child { border-bottom: 1px solid var(--beige); }
+
+.service-block-num {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--nude);
+    letter-spacing: 1px;
+}
+
+.service-block h3 {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 28px;
+}
+
+.service-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.service-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-left: 18px;
+    border-left: 2px solid var(--blush);
+    transition: border-color 0.4s var(--ease-out);
+}
+
+.service-item:hover { border-color: var(--nude); }
+
+.service-item strong {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.service-item span {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.65;
+}
+
+.why-us {
+    padding: 120px 0;
+}
+
+.why-us-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.why-us h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--beige);
+    border: 1px solid var(--beige);
+}
+
+.why-item {
+    background: var(--cream);
+    padding: 44px 36px;
+    transition: background 0.4s var(--ease-out);
+    position: relative;
+}
+
+.why-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 36px;
+    width: 0;
+    height: 1px;
+    background: var(--nude);
+    transition: width 0.45s var(--ease-out);
+}
+
+.why-item:hover { background: var(--warm-off); }
+.why-item:hover::after { width: calc(100% - 72px); }
+
+.why-item-num {
+    font-family: var(--serif);
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--nude);
+    margin-bottom: 16px;
+}
+
+.why-item h4 {
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.why-item p {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.75;
+}
+
+.gallery {
+    padding: 120px 0;
+    background: var(--warm-off);
+}
+
+.gallery-header {
+    margin-bottom: 60px;
+}
+
+.gallery h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--beige);
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+}
+
+.gallery-item-inner {
+    position: absolute;
+    inset: 0;
+    background: var(--beige);
+    transition: transform 0.8s var(--ease-out);
+    transform-origin: center;
+}
+
+.gallery-item:hover .gallery-item-inner { transform: scale(1.06); }
+
+.gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(58, 51, 48, 0);
+    transition: background 0.4s var(--ease-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.gallery-item:hover .gallery-item-overlay {
+    background: rgba(58, 51, 48, 0.15);
+}
+
+.contact {
+    padding: 140px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.contact .container { position: relative; z-index: 1; }
+
+.contact-eyebrow {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--nude);
+    margin-bottom: 24px;
+}
+
+.contact h2 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 300;
+    margin-bottom: 18px;
+}
+
+.contact h2 em { font-style: italic; }
+
+.contact > .container > p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--text-light);
+    margin-bottom: 52px;
+    max-width: 440px;
+}
+
+.contact-meta {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--beige);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.contact-meta-label {
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--nude);
+    margin-bottom: 6px;
+}
+
+.contact-meta p {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text);
+}
+
+.social-links {
+    display: flex;
+    gap: 32px;
+}
+
+.social-links a {
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    position: relative;
+}
+
+.social-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--nude);
+    transition: width 0.35s var(--ease-out);
+}
+
+.social-links a:hover { color: var(--text); }
+.social-links a:hover::after { width: 100%; }
+
+footer {
+    padding: 24px 28px;
+    background: var(--text);
+    color: rgba(248, 245, 241, 0.38);
+    font-size: 0.68rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 767px) {
+    .hero { justify-content: center; text-align: center; }
+    .hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px 80px; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .about-text { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .about-divider { margin: 32px auto; width: 40px; }
+    .services-header { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .services h2 { max-width: 100%; margin-left: auto; margin-right: auto; }
+    .service-block { text-align: center; }
+    .service-items { align-items: center; }
+    .service-item { padding-left: 0; border-left: none; border-bottom: 1px solid var(--beige); padding-bottom: 20px; text-align: center; width: 100%; }
+    .service-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .why-us-header { text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .why-item { text-align: center; }
+    .why-item::after { left: 50%; transform: translateX(-50%); width: 40px; }
+    .why-item:hover::after { width: 80px; }
+    .contact { text-align: center; }
+    .contact > .container > p { margin-left: auto; margin-right: auto; }
+    .contact-meta { align-items: center; }
+    .social-links { justify-content: center; }
+}
+
+@media (min-width: 640px) {
+    .contact-meta { flex-direction: row; gap: 60px; }
+}
+
+@media (min-width: 768px) {
+    .about .container { grid-template-columns: 1fr 1fr; gap: 100px; }
+    .service-block { grid-template-columns: 80px 1fr 2fr; gap: 0; }
+    .service-block h3 { margin-bottom: 0; }
+    .why-grid { grid-template-columns: repeat(5, 1fr); }
+    .contact { text-align: left; }
+}
+
+@media (min-width: 1024px) {
+    .hero-content { padding: 0 60px 100px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <p class="hero-eyebrow">Chełm · Polska</p>
+        <h1>Estetyka<br>i <em>Makeup</em><br>Aleksandra Guz</h1>
+        <p class="hero-sub">Naturalne piękno. Profesjonalna pielęgnacja.<br>Makijaż dopasowany do Ciebie.</p>
+        <a href="#kontakt" class="btn btn-light">Umów wizytę</a>
+    </div>
+
+    <div class="hero-scroll">
+        <span class="hero-scroll-line"></span>
+        <span>Scroll</span>
+    </div>
+</header>
+
+<section id="o-mnie" class="about">
+    <div class="container">
+        <div class="about-img-wrap reveal">
+            <div class="about-img-deco"></div>
+            <img src="om.jpg" alt="O mnie" class="about-img reveal-img">
+        </div>
+        <div class="about-text reveal delay-1">
+            <span class="about-tag">O mnie</span>
+            <h2>Odkryj swoje<br>piękno <em>na nowo</em></h2>
+            <div class="about-divider reveal-line"></div>
+            <p>Witaj w miejscu, gdzie holistyczna pielęgnacja łączy się ze sztuką makijażu. Stworzyłam ten gabinet z myślą o kobietach, które pragną dbać o siebie w sposób świadomy i w pełni naturalny.</p>
+            <p>W mojej pracy wierzę, że fundamentem idealnego wyglądu jest zdrowa, zadbana skóra. Dlatego łączę wiedzę kosmetologiczną z pasją do wizażu. Nie maskuję, lecz wydobywam to, co w Tobie najpiękniejsze.</p>
+            <p>Znajdziesz tu nie tylko profesjonalne zabiegi, ale przede wszystkim chwilę wytchnienia, spokój i pełne zrozumienie potrzeb Twojej skóry.</p>
+        </div>
+    </div>
+</section>
+
+<section id="uslugi" class="services">
+    <div class="container">
+        <div class="services-header reveal">
+            <span class="section-tag">Oferta</span>
+            <h2>Zadbaj<br>o <em>siebie</em></h2>
+        </div>
+
+        <div class="services-list">
+
+            <div class="service-block reveal">
+                <div class="service-block-num">01</div>
+                <div>
+                    <h3>Pielęgnacja<br><em>twarzy</em></h3>
+                </div>
+                <div class="service-items">
+                    <div class="service-item reveal delay-1">
+                        <strong>Oczyszczanie wodorowe</strong>
+                        <span>Głębokie odświeżenie i dotlenienie skóry.</span>
+                    </div>
+                    <div class="service-item reveal delay-2">
+                        <strong>Oczyszczanie manualne</strong>
+                        <span>Precyzyjna pielęgnacja dopasowana do potrzeb.</span>
+                    </div>
+                    <div class="service-item reveal delay-3">
+                        <strong>Zabiegi regeneracyjne i odżywcze</strong>
+                        <span>Kojące terapie dla skóry zmęczonej.</span>
+                    </div>
+                    <div class="service-item reveal delay-4">
+                        <strong>Zabiegi anti-aging</strong>
+                        <span>Subtelne terapie poprawiające napięcie cery.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-block reveal">
+                <div class="service-block-num">02</div>
+                <div>
+                    <h3>Medycyna<br><em>Estetyczna</em></h3>
+                </div>
+                <div class="service-items">
+                    <div class="service-item reveal delay-1">
+                        options<strong>Dermapen</strong>
+                        <span>Mikronakłuwanie twarzy i skóry głowy.</span>
+                    </div>
+                    <div class="service-item reveal delay-2">
+                        <strong>Mezoterapia igłowa</strong>
+                        <span>Głębokie odżywienie i spektakularna rewitalizacja.</span>
+                    </div>
+                    <div class="service-item reveal delay-3">
+                        <strong>Zabiegi regenerujące skórę</strong>
+                        <span>Odbudowa i poprawa struktury cery wymagającej.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-block reveal">
+                <div class="service-block-num">03</div>
+                <div>
+                    <h3>Makijaż<br><em>okolicznościowy</em></h3>
+                </div>
+                <div class="service-items">
+                    <div class="service-item reveal delay-1">
+                        <strong>Makijaż okolicznościowy</strong>
+                        <span>Trwały, elegancki i idealnie skrojony na miarę. Dopasowany do Twojej urody, kreacji i charakteru wydarzenia, przy zachowaniu pełnej naturalności.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="why-us">
+    <div class="container">
+        <div class="why-us-header reveal">
+            <div>
+                <span class="section-tag">Dlaczego warto?</span>
+                <h2>Pięć powodów,<br>by wybrać <em>mój gabinet</em></h2>
+            </div>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-item reveal delay-1">
+                <div class="why-item-num">i.</div>
+                <h4>Indywidualne podejście</h4>
+                <p>Każdy plan działania jest szyty na miarę Twoich potrzeb.</p>
+            </div>
+            <div class="why-item reveal delay-2">
+                <div class="why-item-num">ii.</div>
+                <h4>Precyzyjny dobór</h4>
+                <p>Reaguję na to, czego Twoja cera potrzebuje w danym momencie.</p>
+            </div>
+            <div class="why-item reveal delay-3">
+                <div class="why-item-num">iii.</div>
+                <h4>Profesjonalne produkty</h4>
+                <p>Pracuję na sprawdzonych markach premium o udowodnionym działaniu.</p>
+            </div>
+            <div class="why-item reveal delay-4">
+                <div class="why-item-num">iv.</div>
+                <h4>Naturalne efekty</h4>
+                <p>Podkreślam atuty, wierząc w piękno bez przerysowania.</p>
+            </div>
+            <div class="why-item reveal delay-1">
+                <div class="why-item-num">v.</div>
+                <h4>Komfort i bezpieczeństwo</h4>
+                <p>Rygorystyczne standardy higieny w relaksującej atmosferze.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery">
+    <div class="container">
+        <div class="gallery-header text-center reveal">
+            <span class="section-tag">Portfolio</span>
+            <h2>Moje <em>prace</em></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><div class="gallery-item-inner reveal-img"></div><div class="gallery-item-overlay"></div></div>
+            <div class="gallery-item reveal delay-1"><div class="gallery-item-inner reveal-img"></div><div class="gallery-item-overlay"></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="kontakt" class="contact">
+    <div class="container">
+        <div class="reveal">
+            <span class="contact-eyebrow">Kontakt</span>
+            <h2>Znajdźmy czas<br><em>dla Ciebie</em></h2>
+            <p>Masz pytania dotyczące zabiegów lub chcesz dobrać idealną terapię? Jestem tu, by pomóc.</p>
+            <a href="https://booksy.com/pl-pl/321410_estetyka-by-ola-la_salon-kosmetyczny_7615_chelm" target="_blank" class="btn">Umów wizytę na Booksy</a>
+        </div>
+
+        <div class="contact-meta reveal delay-1">
+            <div>
+                <div class="contact-meta-label">Adres</div>
+                <p>Estetyka i Makeup<br>Aleksandra Guz<br>Chełm, Polska</p>
+            </div>
+            <div>
+                <div class="contact-meta-label">Znajdź mnie</div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/aleksandraguz_estetykaimakeup/" target="_blank">Instagram</a>
+                    <a href="https://booksy.com/pl-pl/321410_estetyka-by-ola-la_salon-kosmetyczny_7615_chelm" target="_blank">Booksy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        &copy; 2026 Estetyka i Makeup Aleksandra Guz &nbsp;·&nbsp; Projekt i realizacja: Str0nix.pl
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.05
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .reveal-line').forEach(el => {
+        observer.observe(el);
+    });
+});
+</script>
+</body>
+</html>
